@@ -42,6 +42,7 @@
     <None Remove="Hilfe.html;Help.*.html;HelpPics\**" />
     <EmbeddedResource Include="Help.*.html" LogicalName="Help/%(Filename)%(Extension)" WithCulture="false" />
     <EmbeddedResource Include="HelpPics\*.png" LogicalName="Help/HelpPics/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="HelpPics\aufbau.jpg;HelpPics\monitor_*.jpg" LogicalName="Help/HelpPics/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- The WebView2 package also references its WPF control; a WinForms app doesn't need it (and it drags in a
