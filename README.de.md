@@ -37,6 +37,21 @@ Steuerung für das Daum **ergo_bike 8008 TRS** über die serielle Schnittstelle 
 </tr>
 </table>
 
+## Der Aufbau
+
+<table>
+<tr>
+<td width="33%"><img src="HelpPics/aufbau.jpg" width="100%" alt="Das ergo_bike 8008 TRS, oben im Regal der kleine Fahrer-Monitor mit der Fahransicht, darunter der Monitor des PCs"></td>
+<td width="33%"><img src="HelpPics/monitor_fahrer.jpg" width="100%" alt="Die Fahransicht auf dem Fahrer-Monitor über dem PC-Monitor"></td>
+<td width="33%"><img src="HelpPics/monitor_haupt.jpg" width="100%" alt="Die Fahransicht auf dem Hauptbildschirm des PCs"></td>
+</tr>
+<tr>
+<td width="33%">Das ergo_bike 8008 TRS, oben der kleine Fahrer-Monitor mit der Fahransicht, darunter der Monitor des PCs.</td>
+<td width="33%">Die Fahransicht auf dem Fahrer-Monitor (1280×1024).</td>
+<td width="33%">Ein Knopf (oder die Taste 0) holt sie auf den Hauptbildschirm und wieder zurück.</td>
+</tr>
+</table>
+
 ## Funktionen
 
 - **Freies Training:** Wattvorgabe in 5-W-Schritten (Tasten ↑↓ + −, Mausrad, Bild ↑↓ ±25 W), Live-Daten von Leistung, RPM, Puls, Geschwindigkeit, Zeit

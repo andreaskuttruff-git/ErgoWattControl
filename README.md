@@ -41,6 +41,21 @@ The screenshots show the app in German; in English the texts are in the same pla
 </tr>
 </table>
 
+## The setup
+
+<table>
+<tr>
+<td width="33%"><img src="HelpPics/aufbau.jpg" width="100%" alt="The ergo_bike 8008 TRS, the small rider’s monitor with the ride view at the top of the shelf, the PC monitor below"></td>
+<td width="33%"><img src="HelpPics/monitor_fahrer.jpg" width="100%" alt="The ride view on the rider’s monitor above the PC monitor"></td>
+<td width="33%"><img src="HelpPics/monitor_haupt.jpg" width="100%" alt="The ride view on the PC’s main screen"></td>
+</tr>
+<tr>
+<td width="33%">The ergo_bike 8008 TRS, the small rider’s monitor with the ride view at the top, the PC monitor below.</td>
+<td width="33%">The ride view on the rider’s monitor (1280×1024).</td>
+<td width="33%">A button (or the 0 key) moves it to the main screen and back.</td>
+</tr>
+</table>
+
 ## Features
 
 - **Free training:** target power in steps of 5 W (keys ↑↓ + −, mouse wheel, PgUp/PgDn ±25 W), live data of power, RPM, pulse, speed, time
