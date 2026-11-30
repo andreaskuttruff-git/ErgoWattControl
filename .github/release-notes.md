@@ -2,6 +2,11 @@ Steuerung für das Daum **ergo_bike 8008 TRS** über die serielle Schnittstelle 
 
 📖 **[Hilfe / Bedienungsanleitung](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.de.html)** · [Help (English)](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.en.html) – in der App mit F1.
 
+### Neu in v2.4.0
+- **Menü „Zuletzt geöffnet“:** Die drei Punkte „Kürzlich“ sind zu einem Punkt **Zuletzt geöffnet** zusammengefasst (vor „Training beenden“). Er listet die letzten Strecken, Aufzeichnungen und Programme unter eigenen Überschriften; ein Klick öffnet wie bisher den Startdialog mit dem Eintrag ausgewählt. „Training beenden“ ist jetzt mit Trennlinien abgesetzt.
+- **Einstellungen:** Sprache, Gerät, Ablageordner und „Fahransicht auf“ reichen bis zur rechten Kante der Adressfelder darunter – lange Einträge wie „(noch nicht getestet) Bluetooth-Smart-Trainer …“ sind ganz zu lesen.
+- **Hilfe und README:** alle Screenshots neu, jetzt auch in einer englischen Fassung für die englische Hilfe.
+
 ### Neu in v2.3.3
 - **Hilfe mit Fotos:** Unter „Erste Schritte“ zeigen drei Fotos den Aufbau – Ergometer, kleiner Fahrer-Monitor und PC-Monitor – und wie der Knopf **Hauptbildschirm**/**Fahransicht** die Fahransicht zwischen den Monitoren hin- und herschaltet.
 
