@@ -30,7 +30,9 @@ public sealed class RideForm : Form
     private ToolStripMenuItem _menuProgramStart = null!;
     /// <summary>Ends whatever runs: route, replay, program or the recording of a free training.</summary>
     private ToolStripMenuItem _menuTrainingEnd = null!;
-    private ToolStripMenuItem _menuRouteRecent = null!, _menuReplayRecent = null!, _menuProgramRecent = null!;
+    /// <summary>"Zuletzt geöffnet": the last routes, recordings and programs started, filled when the menu opens.</summary>
+    private ToolStripMenuItem _menuRecent = null!;
+    internal ToolStripMenuItem RecentMenu => _menuRecent;
 
     /// <summary>A route or a replayed training sets the power; free training is controlled by the rider.</summary>
     private bool Guided => _training.Guided;
@@ -242,17 +244,14 @@ public sealed class RideForm : Form
         _menuReplayStart = new ToolStripMenuItem(L.T("Menu_Replay"), null, (_, _) => PickReplay());
         _menuProgramStart = new ToolStripMenuItem(L.T("Menu_Program"), null, (_, _) => PickProgram());
         _menuTrainingEnd = new ToolStripMenuItem(L.T("Menu_EndTraining"), null, (_, _) => EndTraining()) { Enabled = false };
-        _menuRouteRecent = RecentMenu(PickRoute);
-        _menuReplayRecent = RecentMenu(PickReplay);
-        _menuProgramRecent = RecentMenu(PickProgram);
+        _menuRecent = new ToolStripMenuItem(L.T("Menu_Recent"));
         menu.Items.Add(_menuRouteStart);
-        menu.Items.Add(_menuRouteRecent);
         menu.Items.Add(_menuReplayStart);
-        menu.Items.Add(_menuReplayRecent);
         menu.Items.Add(_menuProgramStart);
-        menu.Items.Add(_menuProgramRecent);
+        menu.Items.Add(_menuRecent);
+        menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add(_menuTrainingEnd);
-        menu.Opening += (_, _) => FillRecentMenus();
+        menu.Opening += (_, _) => FillRecentMenu();
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add(L.T("Menu_Export"), null, (_, _) => OpenExport());
         menu.Items.Add(new ToolStripSeparator());
@@ -525,32 +524,32 @@ public sealed class RideForm : Form
     private void SetGuidedMenus() =>
         _menuRouteStart.Enabled = _menuReplayStart.Enabled = _menuProgramStart.Enabled = !Guided;
 
-    /// <summary>"Kürzlich" below a start item: indented and grey; its submenu lists the last files ridden from that dialog.</summary>
-    private static ToolStripMenuItem RecentMenu(Action<string?> start) => new("      " + L.T("Menu_Recent"))
+    /// <summary>
+    /// Fills "Zuletzt geöffnet" when the menu opens: the last three routes, recordings and programs, each group under
+    /// its heading; a click opens the usual start dialog with that file selected. Files that no longer exist and
+    /// empty groups are left out.
+    /// </summary>
+    internal void FillRecentMenu()
     {
-        ForeColor = Color.FromArgb(170, 170, 170),
-        Tag = start,
-    };
-
-    /// <summary>Fills the three "Kürzlich" submenus when the menu opens: files that no longer exist are left out.</summary>
-    private void FillRecentMenus()
-    {
+        var items = _menuRecent.DropDownItems;
+        items.Clear();
         var recent = _settings.Recent;
-        Fill(_menuRouteRecent, recent.Routes, FitImport.DisplayName);
-        Fill(_menuReplayRecent, recent.Recordings, RecentRecordingName);
-        Fill(_menuProgramRecent, recent.Programs, RecentProgramName);
+        AddGroup(L.T("Menu_RecentRoutes"), recent.Routes, FitImport.DisplayName, PickRoute);
+        AddGroup(L.T("Menu_RecentRecordings"), recent.Recordings, RecentRecordingName, PickReplay);
+        AddGroup(L.T("Menu_RecentPrograms"), recent.Programs, RecentProgramName, PickProgram);
+        // No submenu without entries: greyed out, without the arrow. Nothing new during a guided training.
+        _menuRecent.Enabled = items.Count > 0 && !Guided;
 
-        void Fill(ToolStripMenuItem item, List<string> files, Func<string, string> name)
+        void AddGroup(string heading, List<string> files, Func<string, string> name, Action<string?> start)
         {
-            var start = (Action<string?>)item.Tag!;
-            item.DropDownItems.Clear();
-            foreach (var file in RecentRides.Existing(files))
-            {
-                var entry = new ToolStripMenuItem(Safe(name, file), null, (_, _) => start(file)) { ToolTipText = file };
-                item.DropDownItems.Add(entry);
-            }
-            // No submenu without entries: greyed out, without the arrow. Nothing new during a guided training.
-            item.Enabled = item.DropDownItems.Count > 0 && !Guided;
+            var existing = RecentRides.Existing(files);
+            if (existing.Count == 0)
+                return;
+            if (items.Count > 0)
+                items.Add(new ToolStripSeparator());
+            items.Add(new ToolStripMenuItem(heading) { Enabled = false });
+            foreach (var file in existing)
+                items.Add(new ToolStripMenuItem("    " + Safe(name, file), null, (_, _) => start(file)) { ToolTipText = file });
         }
 
         static string Safe(Func<string, string> name, string file)
@@ -560,13 +559,13 @@ public sealed class RideForm : Form
         }
     }
 
-    /// <summary>A recording in "Kürzlich": date first, the names often look alike.</summary>
+    /// <summary>A recording in "Zuletzt geöffnet": date first, the names often look alike.</summary>
     private static string RecentRecordingName(string file) =>
         $"{File.GetLastWriteTime(file):d}  " + (FitImport.IsFit(file) ? FitImport.DisplayName(file) : Path.GetFileNameWithoutExtension(file));
 
     private static string RecentProgramName(string file) => TrainingProgram.Load(file).DisplayName;
 
-    /// <summary>Remembers a file just started from a dialog for "Kürzlich" and saves the settings.</summary>
+    /// <summary>Remembers a file just started from a dialog for "Zuletzt geöffnet" and saves the settings.</summary>
     private void RememberRecent(List<string> list, string? file)
     {
         if (file is null)

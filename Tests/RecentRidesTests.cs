@@ -2,7 +2,7 @@ using Xunit;
 
 namespace ErgoWattControl.Tests;
 
-/// <summary>"Kürzlich" in the menu: the last files ridden, and the start dialogs opening with one of them selected.</summary>
+/// <summary>"Zuletzt geöffnet" in the menu: the last files ridden, and the start dialogs opening with one of them selected.</summary>
 public class RecentRidesTests
 {
     [Fact]
@@ -44,6 +44,52 @@ public class RecentRidesTests
         Assert.Empty(old.Recent.Routes);
         Assert.Empty(System.Text.Json.JsonSerializer.Deserialize<AppSettings>("{}")!.Recent.Programs);
     }
+
+    [Fact]
+    public void OpenRecent_GroupsTheFilesUnderHeadings_BeforeEndTraining() =>
+        OnSta(() =>
+        {
+            var folder = TestFolder.New("recentmenu");
+            var routeA = Path.Combine(folder, "A.gpx");
+            var routeB = Path.Combine(folder, "B.gpx");
+            var recording = Path.Combine(folder, "Fahrt.json");
+            foreach (var file in new[] { routeA, routeB, recording })
+                File.WriteAllText(file, "");
+            var settings = new AppSettings { RecordingDirectory = folder };
+            RecentRides.Remember(settings.Recent.Routes, routeA);
+            RecentRides.Remember(settings.Recent.Routes, routeB);
+            RecentRides.Remember(settings.Recent.Recordings, recording);
+            RecentRides.Remember(settings.Recent.Programs, Path.Combine(folder, "deleted.json"));
+            using var form = new RideForm(settings, demo: true, startOnMainScreen: true);
+
+            form.FillRecentMenu();
+            var menu = form.RecentMenu;
+            Assert.Equal("Zuletzt geöffnet", menu.Text);
+            Assert.True(menu.Enabled);
+            // Routes (newest first), a line, recordings; the deleted program leaves its whole group out.
+            var items = menu.DropDownItems.Cast<ToolStripItem>().ToList();
+            Assert.Equal(["Strecken", "B", "A", "", "Aufzeichnungen"], items.Take(5).Select(i => i is ToolStripSeparator ? "" : i.Text!.Trim()));
+            Assert.Equal(6, items.Count);
+            Assert.False(items[0].Enabled); // a heading, not clickable
+            Assert.Equal(routeB, items[1].ToolTipText);
+
+            // In the main menu: after the three start items, then a line and "Training beenden".
+            var main = menu.Owner!.Items.Cast<ToolStripItem>().ToList();
+            var at = main.IndexOf(menu);
+            Assert.Equal(3, at);
+            Assert.IsType<ToolStripSeparator>(main[at + 1]);
+            Assert.Equal("Training beenden", main[at + 2].Text);
+        });
+
+    [Fact]
+    public void OpenRecent_IsGreyedOut_WithNothingRiddenYet() =>
+        OnSta(() =>
+        {
+            using var form = new RideForm(new AppSettings { RecordingDirectory = TestFolder.New("recentempty") }, demo: true, startOnMainScreen: true);
+            form.FillRecentMenu();
+            Assert.False(form.RecentMenu.Enabled);
+            Assert.Empty(form.RecentMenu.DropDownItems);
+        });
 
     private static void OnSta(Action test)
     {
