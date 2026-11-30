@@ -294,6 +294,26 @@ public sealed class SettingsForm : Form
         };
         ShowDeviceFields();
         Controls.Add(grid);
+        // The first rows end flush with the upload address fields below (the widest part of the dialog): language and
+        // device list grow to there, the folder field and the monitor list grow so their buttons end there. The long
+        // language and device names ("Automatisch – wie Windows (Deutsch)", "(not tested yet) Bluetooth smart
+        // trainer …") then fit, and the drop-downs are as wide as their longest entry.
+        Load += (_, _) =>
+        {
+            grid.PerformLayout();
+            int Right(Control c) => grid.PointToClient(c.Parent!.PointToScreen(new Point(c.Right, 0))).X;
+            var edge = Right(FieldFrame.Outer(_txtGarminLogin));
+            foreach (var combo in new[] { _cmbLanguage, _cmbDevice })
+            {
+                combo.Width = Math.Max(combo.Width, combo.Width + edge - Right(combo));
+                var widest = combo.Items.Cast<object>().Max(i => TextRenderer.MeasureText(i.ToString(), combo.Font).Width);
+                combo.DropDownWidth = Math.Max(combo.Width, widest + SystemInformation.VerticalScrollBarWidth);
+            }
+            var folder = FieldFrame.Outer(_txtFolder);
+            folder.Width = Math.Max(folder.Width, folder.Width + edge - Right(btnOpen));
+            _cmbMonitor.Width = Math.Max(_cmbMonitor.Width, _cmbMonitor.Width + edge - Right(btnIdentify));
+            grid.PerformLayout();
+        };
 
         _txtFolder.Text = settings.RecordingDirectory;
         var ride = settings.Ride;
