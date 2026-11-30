@@ -12,16 +12,14 @@ Control for the Daum **ergo_bike 8008 TRS** via the serial port (RS232, 9600 8N1
 
 ## The modes
 
-The screenshots show the app in German; in English the texts are in the same places.
-
 <table>
 <tr>
 <th width="50%">Free training</th>
 <th width="50%">Riding a route (GPX or FIT)</th>
 </tr>
 <tr>
-<td width="50%"><img src="HelpPics/fahransicht.png" width="100%" alt="Free training: target power, power/RPM and pulse of the last 10 minutes"></td>
-<td width="50%"><img src="HelpPics/fahransicht_strecke.png" width="100%" alt="Riding a route: an MTB tour from a FIT file – gear, elevation profile with the pulse back then (green) and today (red), the next 2 km"></td>
+<td width="50%"><img src="HelpPics/fahransicht_en.png" width="100%" alt="Free training: target power, power/RPM and pulse of the last 10 minutes"></td>
+<td width="50%"><img src="HelpPics/fahransicht_strecke_en.png" width="100%" alt="Riding a route: an MTB tour from a FIT file – gear, elevation profile with the pulse back then (green) and today (red), the next 2 km"></td>
 </tr>
 <tr>
 <td width="50%">Set the power in steps of 5 W; at the top power and cadence, below the pulse.</td>
@@ -32,8 +30,8 @@ The screenshots show the app in German; in English the texts are in the same pla
 <th width="50%">Replaying a recording</th>
 </tr>
 <tr>
-<td width="50%"><img src="HelpPics/fahransicht_programm.png" width="100%" alt="Training program S08: profile of the whole program with the pulse, below it the next 10 minutes"></td>
-<td width="50%"><img src="HelpPics/fahransicht_aufzeichnung.png" width="100%" alt="Replaying a recording: pulse back then (green) and today (red) above the power profile"></td>
+<td width="50%"><img src="HelpPics/fahransicht_programm_en.png" width="100%" alt="Training program S08: profile of the whole program with the pulse, below it the next 10 minutes"></td>
+<td width="50%"><img src="HelpPics/fahransicht_aufzeichnung_en.png" width="100%" alt="Replaying a recording: pulse back then (green) and today (red) above the power profile"></td>
 </tr>
 <tr>
 <td width="50%">The program sets the power. At the top the whole program with your pulse, below it the next 10 minutes with the next change.</td>
