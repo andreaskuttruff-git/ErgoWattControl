@@ -2,6 +2,12 @@ Steuerung für das Daum **ergo_bike 8008 TRS** über die serielle Schnittstelle 
 
 📖 **[Hilfe / Bedienungsanleitung](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.de.html)** · [Help (English)](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.en.html) – in der App mit F1.
 
+### Neu in v2.5.0
+- **ErgoBridgeSetup (neu, im Startmenü):** Schreibt Fahrergewicht, Radgewicht und Startgang auf die ErgoBridge (ab Firmware 0.3.1), die sie für ihren Simulationsmodus braucht. Werte von der Kommandozeile (`--rider 130 --bike 12 --gear 1`) stehen im Fenster und werden beim Beenden gespeichert; mit `--silent` läuft es ohne Fenster und meldet das Ergebnis über den Exit-Code.
+- **Einstellungen:** Neue Checkbox **„Gewichte und Startgang automatisch an die ErgoBridge übertragen“** (Standard an) – beim Verbinden, beim Speichern geänderter Werte und gleich beim Anhaken. Ohne Haken überträgt **„Jetzt übertragen“**. Nur beim Gerät Bluetooth-Smart-Trainer aktiv.
+- **Einstellungen:** Die Felder heißen jetzt **Fahrergewicht** und **Radgewicht**; das Rad geht bis 30 kg.
+- **Bluetooth-Smart-Trainer:** heißt jetzt „getestet mit ErgoBridge“; die Hilfe zeigt die Bridge in MyWhoosh. Strecken in MyWhoosh gehen mit der Bridge noch nicht, weil das Schalten während der Fahrt noch fehlt.
+
 ### Neu in v2.4.0
 - **Menü „Zuletzt geöffnet“:** Die drei Punkte „Kürzlich“ sind zu einem Punkt **Zuletzt geöffnet** zusammengefasst (vor „Training beenden“). Er listet die letzten Strecken, Aufzeichnungen und Programme unter eigenen Überschriften; ein Klick öffnet wie bisher den Startdialog mit dem Eintrag ausgewählt. „Training beenden“ ist jetzt mit Trennlinien abgesetzt.
 - **Einstellungen:** Sprache, Gerät, Ablageordner und „Fahransicht auf“ reichen bis zur rechten Kante der Adressfelder darunter – lange Einträge wie „(noch nicht getestet) Bluetooth-Smart-Trainer …“ sind ganz zu lesen.
