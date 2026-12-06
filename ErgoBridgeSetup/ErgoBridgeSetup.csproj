@@ -9,7 +9,7 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
-    <ApplicationIcon>..\ErgoWattControl.ico</ApplicationIcon>
+    <ApplicationIcon>ErgoBridgeSetup.ico</ApplicationIcon>
     <!-- "Setup" in an exe name makes Windows ask for admin rights unless the manifest says otherwise -->
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>2.5.0</Version>
