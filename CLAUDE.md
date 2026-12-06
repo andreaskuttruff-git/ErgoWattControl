@@ -22,7 +22,7 @@ Machine-specific things (KellerPC, paths, sign-ins) are kept in Claude's memory,
   MSB3027. Ask the user to close it – don't kill it. For a quick look, a scratch project may build with
   `-p:OutDir=<scratch>\out\`, but run the real tests only in the normal layout (with `OutDir` 6 tests fail).
 - `ErgoBridgeSetup\` is a project of its own (settings tool for the ErgoBridge, excluded from the app's csproj,
-  published into the same folder by `Setupuild-setup.ps1`, start-menu shortcut in `Package.wxs`). Its texts are in
+  published into the same folder by `Setup\build-setup.ps1`, start-menu shortcut in `Package.wxs`). Its texts are in
   `Tr.T(english, german)`, not in the resx files. `BridgeSettings.cs` mirrors the firmware's `RiderSettings`
   (ErgoBridge repo, `lib/ride`): change both.
 - Publish: `dotnet publish ErgoWattControl.csproj -c Release -o publish`. Setup: `Setup\build-setup.ps1 -Version x.y.z`
