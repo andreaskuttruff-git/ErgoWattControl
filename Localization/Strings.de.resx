@@ -335,7 +335,7 @@ Rennrad: Daum-Tabelle (3,7–9,3 m pro Kurbelumdrehung).</value></data>
   <data name="Settings_GradeTip" xml:space="preserve"><value>Wie steil die GPX-Strecke wirkt: 100 % = wie in echt, 50 % = alle Steigungen und Gefälle halb so steil.
 Macht bergige Strecken fahrbar, ohne an die Wattgrenze zu stoßen.</value></data>
   <data name="Settings_IdentifyTip" xml:space="preserve"><value>Zeigt auf jedem Monitor 3 Sekunden lang groß seine Nummer.</value></data>
-  <data name="Settings_KgBike" xml:space="preserve"><value>kg   Rad</value></data>
+  <data name="Settings_KgBike" xml:space="preserve"><value>kg   Radgewicht</value></data>
   <data name="Settings_KgGrade" xml:space="preserve"><value>kg   Steigung</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Sprache / Language:</value></data>
   <data name="Settings_LanguageAuto" xml:space="preserve"><value>Automatisch – wie Windows ({0})</value></data>
@@ -358,7 +358,7 @@ Das Gerät selbst begrenzt zusätzlich (Daum 8008/8080: 800 W, andere Cockpits: 
   <data name="Settings_RestartNow" xml:space="preserve"><value>Die neue Sprache gilt nach einem Neustart der App.
 
 Jetzt neu starten?</value></data>
-  <data name="Settings_Rider" xml:space="preserve"><value>Fahrer</value></data>
+  <data name="Settings_Rider" xml:space="preserve"><value>Fahrergewicht</value></data>
   <data name="Settings_RiderTip" xml:space="preserve"><value>Dein Körpergewicht. Bestimmt im Streckenmodus, wie viel Leistung ein Anstieg kostet.</value></data>
   <data name="Settings_RideViewSize" xml:space="preserve"><value>Größe der Fahransicht:</value></data>
   <data name="Settings_Route" xml:space="preserve"><value>Strecke fahren:</value></data>
@@ -440,4 +440,17 @@ Beim nächsten Mal musst du dich neu anmelden.</value></data>
   <data name="Upload_TitleUpload" xml:space="preserve"><value>{0} – Aufzeichnung hochladen</value></data>
   <data name="Upload_UploadLabel" xml:space="preserve"><value>Upload</value></data>
   <data name="Upload_UploadUrlTip" xml:space="preserve"><value>{0}. Wird nach der Anmeldung bzw. bei gespeicherter Anmeldung direkt geöffnet.</value></data>
+  <data name="Settings_BridgeAuto" xml:space="preserve"><value>Gewichte und Startgang automatisch an die ErgoBridge übertragen</value></data>
+  <data name="Settings_BridgeAutoTip" xml:space="preserve"><value>Schreibt Fahrergewicht, Radgewicht und Startgang auf die ErgoBridge, sobald die App sich mit ihr verbindet,
+und beim Speichern dieser Einstellungen, wenn die Bridge verbunden ist. Die Bridge braucht sie in MyWhoosh und ähnlichen Apps
+(Simulationsmodus auf Strecken); ErgoWattControl selbst braucht sie dort nicht.</value></data>
+  <data name="Settings_BridgeNow" xml:space="preserve"><value>Jetzt übertragen</value></data>
+  <data name="Settings_BridgeNowTip" xml:space="preserve"><value>Schreibt Fahrergewicht, Radgewicht und Startgang, wie sie in diesem Fenster stehen, jetzt auf die ErgoBridge
+(sie muss eingeschaltet und in Reichweite sein; eine andere App darf verbunden bleiben).</value></data>
+  <data name="Bridge_Syncing" xml:space="preserve"><value>Übertrage an die ErgoBridge …</value></data>
+  <data name="Bridge_SyncSame" xml:space="preserve"><value>Die ErgoBridge hat diese Werte schon.</value></data>
+  <data name="Bridge_SyncDone" xml:space="preserve"><value>ErgoBridge aktualisiert: Fahrer {0:0.#} kg, Rad {1:0.#} kg, Startgang {2}.</value></data>
+  <data name="Bridge_SyncRange" xml:space="preserve"><value>Die ErgoBridge nimmt Fahrer {0}–{1} kg und Rad {2}–{3} kg – nicht übertragen.</value></data>
+  <data name="Bridge_SyncNoAnswer" xml:space="preserve"><value>Keine Antwort von der ErgoBridge.</value></data>
+  <data name="Bridge_SyncError" xml:space="preserve"><value>Bluetooth-Fehler: {0}</value></data>
 </root>

@@ -28,6 +28,11 @@
     <!-- The WiX setup projects and their output are built separately (Setup\build-setup.ps1) -->
     <None Remove="Setup\**" />
     <Compile Remove="Setup\**" />
+    <!-- ErgoBridgeSetup (settings tool for the ErgoBridge, shipped in the same setup) is a project of its own -->
+    <Compile Remove="ErgoBridgeSetup\**" />
+    <None Remove="ErgoBridgeSetup\**" />
+    <!-- ...but its Bluetooth part is shared: the settings dialog matches the bridge's weights (BridgeSync) -->
+    <Compile Include="ErgoBridgeSetup\BridgeClient.cs;ErgoBridgeSetup\BridgeSettings.cs;ErgoBridgeSetup\Tr.cs" Link="Devices\Ftms\Bridge\%(Filename)%(Extension)" />
     <!-- Unit tests are a project of their own (Tests\ErgoWattControl.Tests.csproj) and may use internal members -->
     <Compile Remove="Tests\**" />
     <None Remove="Tests\**" />

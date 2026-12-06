@@ -84,6 +84,7 @@ public sealed class RideForm : Form
         _btnRecord.Click += (_, _) => RecordOrEnd();
         _controller.DataReceived += d => PostToUi(() => ShowData(d));
         _controller.StatusChanged += s => PostToUi(() => ShowStatus(s.Text, s.Connected, s.Detail));
+        _controller.StatusChanged += s => PostToUi(() => MatchBridgeOnConnect(s.Connected));
         Shown += (_, _) =>
         {
             _controller.Use(demo ? new DemoErgometer() : ErgometerTypes.Create(_settings.Device, _settings));
@@ -828,6 +829,24 @@ public sealed class RideForm : Form
         ShowTarget(_controller.TargetWatt);
     }
 
+    private bool ConnectedBridge => _controller.Device is FtmsErgometer { IsErgoBridge: true, IsConnected: true };
+    private bool _bridgeMatched;
+
+    /// <summary>Once per connection to an ErgoBridge: match its weights and start gear (if switched on).</summary>
+    private void MatchBridgeOnConnect(bool connected)
+    {
+        if (!connected || !ConnectedBridge)
+        {
+            if (!connected)
+                _bridgeMatched = false;
+            return;
+        }
+        if (_bridgeMatched || !_settings.SyncErgoBridge)
+            return;
+        _bridgeMatched = true;
+        BridgeSync.InBackground(_settings.Ride, "connected");
+    }
+
     private void OpenSettings()
     {
         using var dialog = new SettingsForm(_settings, _controller);
@@ -843,6 +862,9 @@ public sealed class RideForm : Form
         var deviceChanged = before.Device != _settings.Device || dialog.DeviceType.ConnectionChanged(before, _settings);
         _settings.RecordingDirectory = dialog.RecordingDirectory;
         _settings.RideMonitor = dialog.RideMonitor;
+        // Before the new ride values replace the old ones: did anything the bridge stores change, or was matching switched on?
+        var bridgeValuesChanged = BridgeSync.Wanted(_settings.Ride) != BridgeSync.Wanted(dialog.Ride)
+            || (dialog.SyncErgoBridge && !_settings.SyncErgoBridge);
         _settings.Ride = dialog.Ride;
         _settings.GarminLoginUrl = dialog.GarminLoginUrl;
         _settings.GarminImportUrl = dialog.GarminImportUrl;
@@ -851,6 +873,9 @@ public sealed class RideForm : Form
         // Switching a platform on ticks its checkbox in the export dialog (it can be unticked there per export).
         if (dialog.GarminEnabled && !_settings.GarminEnabled) _settings.ExportOpenGarmin = true;
         if (dialog.StravaEnabled && !_settings.StravaEnabled) _settings.ExportOpenStrava = true;
+        _settings.SyncErgoBridge = dialog.SyncErgoBridge;
+        if (_settings.SyncErgoBridge && bridgeValuesChanged && ConnectedBridge)
+            BridgeSync.InBackground(dialog.Ride, "settings saved");
         _settings.GarminEnabled = dialog.GarminEnabled;
         _settings.StravaEnabled = dialog.StravaEnabled;
         // The new limit applies at once – unless the running route or replay was started with its own values.

@@ -335,7 +335,7 @@ Road bike: Daum table (3.7–9.3 m per crank revolution).</value></data>
   <data name="Settings_GradeTip" xml:space="preserve"><value>How steep the GPX route feels: 100 % = as in reality, 50 % = all climbs and descents half as steep.
 Makes hilly routes rideable without hitting the power limit.</value></data>
   <data name="Settings_IdentifyTip" xml:space="preserve"><value>Shows each monitor’s number in large type for 3 seconds.</value></data>
-  <data name="Settings_KgBike" xml:space="preserve"><value>kg   Bike</value></data>
+  <data name="Settings_KgBike" xml:space="preserve"><value>kg   Bike weight</value></data>
   <data name="Settings_KgGrade" xml:space="preserve"><value>kg   Gradient</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Language / Sprache:</value></data>
   <data name="Settings_LanguageAuto" xml:space="preserve"><value>Automatic – as Windows ({0})</value></data>
@@ -358,7 +358,7 @@ The device limits as well (Daum 8008/8080: 800 W, other cockpits: 400 W); the lo
   <data name="Settings_RestartNow" xml:space="preserve"><value>The new language applies after a restart of the app.
 
 Restart now?</value></data>
-  <data name="Settings_Rider" xml:space="preserve"><value>Rider</value></data>
+  <data name="Settings_Rider" xml:space="preserve"><value>Rider weight</value></data>
   <data name="Settings_RiderTip" xml:space="preserve"><value>Your body weight. Sets how much power a climb costs when riding a route.</value></data>
   <data name="Settings_RideViewSize" xml:space="preserve"><value>Size of the ride view:</value></data>
   <data name="Settings_Route" xml:space="preserve"><value>Riding a route:</value></data>
@@ -440,4 +440,17 @@ Next time you have to sign in again.</value></data>
   <data name="Upload_TitleUpload" xml:space="preserve"><value>{0} – Upload recording</value></data>
   <data name="Upload_UploadLabel" xml:space="preserve"><value>Upload</value></data>
   <data name="Upload_UploadUrlTip" xml:space="preserve"><value>{0}. Opened directly after signing in or with a saved sign-in.</value></data>
+  <data name="Settings_BridgeAuto" xml:space="preserve"><value>Send weights and start gear to the ErgoBridge automatically</value></data>
+  <data name="Settings_BridgeAutoTip" xml:space="preserve"><value>Writes rider weight, bike weight and start gear to the ErgoBridge whenever the app connects to it
+and when these settings are saved with the bridge connected. The bridge uses them in MyWhoosh and similar apps
+(simulation mode on routes); ErgoWattControl itself doesn't need them there.</value></data>
+  <data name="Settings_BridgeNow" xml:space="preserve"><value>Send now</value></data>
+  <data name="Settings_BridgeNowTip" xml:space="preserve"><value>Writes rider weight, bike weight and start gear as set in this dialog to the ErgoBridge now
+(it needs to be switched on and within reach; another app may stay connected).</value></data>
+  <data name="Bridge_Syncing" xml:space="preserve"><value>Sending to the ErgoBridge …</value></data>
+  <data name="Bridge_SyncSame" xml:space="preserve"><value>The ErgoBridge already has these values.</value></data>
+  <data name="Bridge_SyncDone" xml:space="preserve"><value>ErgoBridge updated: rider {0:0.#} kg, bike {1:0.#} kg, start gear {2}.</value></data>
+  <data name="Bridge_SyncRange" xml:space="preserve"><value>The ErgoBridge takes rider {0}–{1} kg and bike {2}–{3} kg – not sent.</value></data>
+  <data name="Bridge_SyncNoAnswer" xml:space="preserve"><value>No answer from the ErgoBridge.</value></data>
+  <data name="Bridge_SyncError" xml:space="preserve"><value>Bluetooth error: {0}</value></data>
 </root>

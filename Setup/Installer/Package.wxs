@@ -35,6 +35,9 @@
       <Component Id="StartMenuShortcut">
         <Shortcut Id="StartMenuShortcut" Name="ErgoWattControl" Description="Control for the Daum ergo_bike 8008 TRS"
                   Target="[INSTALLFOLDER]ErgoWattControl.exe" WorkingDirectory="INSTALLFOLDER" />
+        <!-- Settings tool for the ErgoBridge (rider weight, bike weight, start gear for its simulation mode) -->
+        <Shortcut Id="ErgoBridgeSetupShortcut" Name="ErgoBridgeSetup" Description="Rider weight and start gear for the ErgoBridge"
+                  Target="[INSTALLFOLDER]ErgoBridgeSetup.exe" WorkingDirectory="INSTALLFOLDER" />
         <RegistryValue Root="HKCU" Key="Software\ErgoWattControl" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
     </StandardDirectory>

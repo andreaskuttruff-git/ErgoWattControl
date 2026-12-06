@@ -7,7 +7,7 @@ namespace ErgoWattControl;
 public sealed class RideSettingsPanel : TableLayoutPanel
 {
     private readonly NumericUpDown _rider = new() { Minimum = 30, Maximum = 250, Width = 70 };
-    private readonly NumericUpDown _bike = new() { Minimum = 5, Maximum = 40, Width = 60 };
+    private readonly NumericUpDown _bike = new() { Minimum = 5, Maximum = 30, Width = 60 };
     private readonly NumericUpDown _gradeFactor = new() { Minimum = 10, Maximum = 100, Increment = 10, Width = 60 };
     private readonly ComboBox _gearing = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 90 };
     private readonly NumericUpDown _startGear = new() { Minimum = RouteSession.MinGear, Maximum = RouteSession.MaxGear, Width = 55 };
@@ -71,7 +71,7 @@ public sealed class RideSettingsPanel : TableLayoutPanel
     public void Show(RideValues ride, bool route)
     {
         _rider.Value = (decimal)Math.Clamp(ride.RiderWeightKg, 30, 250);
-        _bike.Value = (decimal)Math.Clamp(ride.BikeWeightKg, 5, 40);
+        _bike.Value = (decimal)Math.Clamp(ride.BikeWeightKg, 5, 30);
         _gradeFactor.Value = Math.Clamp(ride.GradeFactorPercent, 10, 100);
         _gearing.SelectedItem = new GearingItem(ride.Gearing == RouteSession.GearingRoad ? RouteSession.GearingRoad : RouteSession.GearingMtb);
         _startGear.Value = Math.Clamp(ride.StartGear, RouteSession.MinGear, RouteSession.MaxGear);

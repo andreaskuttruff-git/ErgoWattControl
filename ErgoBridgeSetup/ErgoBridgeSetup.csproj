@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ErgoBridgeSetup: writes rider weight, bike weight and start gear to an ErgoBridge (the ESP32 bridge for the Daum
+       cockpit) over Bluetooth, for the bridge's simulation mode. Shipped with the ErgoWattControl setup, installed next
+       to ErgoWattControl.exe. Window, command line and silent use: see Program.cs. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>..\ErgoWattControl.ico</ApplicationIcon>
+    <!-- "Setup" in an exe name makes Windows ask for admin rights unless the manifest says otherwise -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>2.4.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ErgoWattControl.Tests" />
+  </ItemGroup>
+
+</Project>

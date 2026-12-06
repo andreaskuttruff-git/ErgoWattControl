@@ -65,7 +65,7 @@ public sealed class SettingsForm : Form
     }
 
     private readonly NumericUpDown _numRider = new() { Minimum = 30, Maximum = 250, Width = 80 };
-    private readonly NumericUpDown _numBike = new() { Minimum = 5, Maximum = 40, Width = 80 };
+    private readonly NumericUpDown _numBike = new() { Minimum = 5, Maximum = 30, Width = 80 };
     private readonly NumericUpDown _numGradeFactor = new() { Minimum = 10, Maximum = 100, Increment = 10, Width = 80 };
     private readonly NumericUpDown _numStartGear = new() { Minimum = RouteSession.MinGear, Maximum = RouteSession.MaxGear, Width = 80 };
 
@@ -87,6 +87,12 @@ public sealed class SettingsForm : Form
             return ride;
         }
     }
+
+    private readonly CheckBox _chkBridgeSync = new() { AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 3, 14, 3) };
+    private readonly Label _lblBridge = new() { AutoSize = true, MaximumSize = new Size(420, 0), Anchor = AnchorStyles.Left, Margin = new Padding(3) };
+
+    /// <summary>Match rider weight, bike weight and start gear with an ErgoBridge automatically (<see cref="BridgeSync"/>).</summary>
+    public bool SyncErgoBridge => _chkBridgeSync.Checked;
 
     private readonly TextBox _txtGarminLogin = new() { Width = 560 };
     private readonly TextBox _txtGarminImport = new() { Width = 560 };
@@ -254,18 +260,37 @@ public sealed class SettingsForm : Form
         grid.Controls.Add(Row(
             Unit(L.T("Settings_Rider")), _numRider, Unit(L.T("Settings_KgBike")), _numBike, Unit(L.T("Settings_KgGrade")), _numGradeFactor, Unit("%")), 1, 7);
         grid.Controls.Add(Row(Unit(L.T("Settings_Gearing")), _cmbGearing, Unit(L.T("Settings_StartGear")), _numStartGear), 1, 8);
-        grid.Controls.Add(RowLabel(L.T("Settings_PowerLimit")), 0, 9);
-        grid.Controls.Add(Row(_numMaxWatt, Unit(L.F("Settings_PowerLimitUnit", controller.Capabilities.Info))), 1, 9);
-        AddUploadRows(grid, 10, UploadService.Garmin, _chkGarmin, settings.GarminEnabled, _txtGarminLogin, _txtGarminImport, L.T("Upload_ImportLabel"),
+        var btnBridge = new Button { Text = L.T("Settings_BridgeNow"), AutoSize = true };
+        _chkBridgeSync.Text = L.T("Settings_BridgeAuto");
+        _chkBridgeSync.Checked = settings.SyncErgoBridge;
+        // With automatic matching the button has nothing left to do: it is shown, but greyed out.
+        // Only with the Bluetooth trainer: the Daum cockpit on RS232 (or the demo) has no bridge in between.
+        void EnableBridgeRow()
+        {
+            var bluetooth = Device == ErgometerTypes.Ftms;
+            _chkBridgeSync.Enabled = bluetooth;
+            btnBridge.Enabled = bluetooth && !_chkBridgeSync.Checked;
+        }
+        _chkBridgeSync.CheckedChanged += (_, _) =>
+        {
+            EnableBridgeRow();
+            if (_chkBridgeSync.Checked)
+                MatchBridge(); // switched on: match at once with the values in the dialog
+        };
+        // Under the route values it sends, flush with "Übersetzung" in the row above.
+        grid.Controls.Add(Row(_chkBridgeSync, btnBridge, _lblBridge), 1, 9);
+        grid.Controls.Add(RowLabel(L.T("Settings_PowerLimit")), 0, 10);
+        grid.Controls.Add(Row(_numMaxWatt, Unit(L.F("Settings_PowerLimitUnit", controller.Capabilities.Info))), 1, 10);
+        AddUploadRows(grid, 11, UploadService.Garmin, _chkGarmin, settings.GarminEnabled, _txtGarminLogin, _txtGarminImport, L.T("Upload_ImportLabel"),
             settings.GarminLoginUrl, settings.GarminImportUrl, UploadService.GarminDefaultLoginUrl, UploadService.GarminDefaultImportUrl,
             L.T("Upload_GarminPage"));
-        AddUploadRows(grid, 11, UploadService.Strava, _chkStrava, settings.StravaEnabled, _txtStravaLogin, _txtStravaUpload, L.T("Upload_UploadLabel"),
+        AddUploadRows(grid, 12, UploadService.Strava, _chkStrava, settings.StravaEnabled, _txtStravaLogin, _txtStravaUpload, L.T("Upload_UploadLabel"),
             settings.StravaLoginUrl, settings.StravaUploadUrl, UploadService.StravaDefaultLoginUrl, UploadService.StravaDefaultUploadUrl,
             L.T("Upload_StravaPage"));
         var buttons = Row(btnOk, btnCancel);
         buttons.Anchor = AnchorStyles.Right;
         buttons.Margin = new Padding(3, 18, 3, 3);
-        grid.Controls.Add(buttons, 1, 12);
+        grid.Controls.Add(buttons, 1, 13);
 
         // Languages: "automatic" names the one Windows gives; each language under its own name.
         _cmbLanguage.Items.Add(new LanguageItem(ErgoWattControl.Language.Auto,
@@ -285,6 +310,7 @@ public sealed class SettingsForm : Form
         {
             portLabel.Visible = portRow.Visible = _lblTest.Visible = DeviceType.UsesSerialPort;
             btnTest.Visible = DeviceType.TestConnection is not null;
+            EnableBridgeRow();
         }
         _cmbDevice.SelectedIndexChanged += (_, _) =>
         {
@@ -318,7 +344,7 @@ public sealed class SettingsForm : Form
         _txtFolder.Text = settings.RecordingDirectory;
         var ride = settings.Ride;
         _numRider.Value = (decimal)Math.Clamp(ride.RiderWeightKg, 30, 250);
-        _numBike.Value = (decimal)Math.Clamp(ride.BikeWeightKg, 5, 40);
+        _numBike.Value = (decimal)Math.Clamp(ride.BikeWeightKg, 5, 30);
         _numGradeFactor.Value = Math.Clamp(ride.GradeFactorPercent, 10, 100);
         _numStartGear.Value = Math.Clamp(ride.StartGear, RouteSession.MinGear, RouteSession.MaxGear);
         _numMaxWatt.Value = Math.Clamp(ride.MaxWattLimit, ErgoController.MinWatt, ErgoController.AbsoluteMaxWatt);
@@ -350,10 +376,13 @@ public sealed class SettingsForm : Form
         Tip(_cmbGearing, L.T("Settings_GearingTip"));
         Tip(_numStartGear, L.T("Settings_StartGearTip"));
         Tip(_numMaxWatt, L.T("Settings_PowerLimitTip"));
+        Tip(_chkBridgeSync, L.T("Settings_BridgeAutoTip"));
+        Tip(btnBridge, L.T("Settings_BridgeNowTip"));
         RefreshPorts(settings.PortName);
         _lblTest.Text = controller.IsConnected ? L.F("Settings_Connected", controller.Device?.DisplayName) : L.T("Settings_NotConnected");
 
         btnRefresh.Click += (_, _) => RefreshPorts(PortName);
+        btnBridge.Click += (_, _) => MatchBridge();
         var testRunning = false;
         btnTest.Click += async (_, _) =>
         {
@@ -403,6 +432,22 @@ public sealed class SettingsForm : Form
                 e.Cancel = true;
             }
         };
+    }
+
+    private bool _bridgeRunning;
+
+    /// <summary>Matches the ErgoBridge with the values as they are in the dialog now (also before OK).</summary>
+    private async void MatchBridge()
+    {
+        if (_bridgeRunning)
+            return;
+        _bridgeRunning = true;
+        _lblBridge.Text = L.T("Bridge_Syncing");
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        var (_, message) = await BridgeSync.SyncAsync(Ride, timeout.Token);
+        if (!IsDisposed)
+            _lblBridge.Text = message;
+        _bridgeRunning = false;
     }
 
     private readonly ToolTip _toolTip = new() { InitialDelay = 400, AutoPopDelay = 20000 };

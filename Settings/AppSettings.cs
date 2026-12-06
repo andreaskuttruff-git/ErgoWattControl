@@ -74,6 +74,11 @@ public sealed class AppSettings
 
     /// <summary>Show the pulse of the original recording while replaying it (only if it contains pulse data).</summary>
     public bool ReplayShowOriginalPulse { get; set; } = true;
+    /// <summary>
+    /// Write rider weight, bike weight and start gear to an ErgoBridge (for its simulation mode in other apps) whenever
+    /// the app connects to one and when the settings are saved with a bridge connected (<see cref="BridgeSync"/>).
+    /// </summary>
+    public bool SyncErgoBridge { get; set; } = true;
 
     public string GpxDirectory { get; set; } = Path.Combine(AppPaths.DataFolder, "GPX");
 

@@ -63,6 +63,8 @@ public sealed class FtmsErgometer : IErgometer
     public string DisplayName => _name.Length == 0 ? L.T("Ftms_DisplayName") : L.F("Ftms_DisplayNameOf", _name);
     public ErgometerCapabilities Capabilities => _capabilities;
     public bool IsConnected => _connected;
+    /// <summary>The trainer is an ErgoBridge (known once connected).</summary>
+    public bool IsErgoBridge => _isBridge;
 
     public void Start()
     {

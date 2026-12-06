@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ErgoWattControl.csproj" />
+    <ProjectReference Include="..\ErgoBridgeSetup\ErgoBridgeSetup.csproj" Aliases="BridgeTool" />
     <Using Include="Xunit" />
   </ItemGroup>
 

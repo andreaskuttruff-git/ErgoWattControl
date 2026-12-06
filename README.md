@@ -87,6 +87,7 @@ Control for the Daum **ergo_bike 8008 TRS** via the serial port (RS232, 9600 8N1
 | `Replay/` | Replaying a recording or starting a training program: reading, run, power profile, overview, program selection |
 | `Localization/` | Languages: `Strings.resx` (English, also for languages without a translation) and `Strings.de.resx` (German), accessed via `L.T`/`L.F`; `Language` sets the language from the setting at start; `LocalizedText` for texts per language in program files |
 | `Settings/` | `settings.json` (`AppSettings`) with the ride values as a group of their own (`RideValues`: weights, gearing, gradient factor, resistances, power limit – also changeable per ride in the start dialog), settings dialog |
+| `ErgoBridgeSetup/` | Separate small program, installed by the same setup: writes rider weight, bike weight and start gear to an [ErgoBridge](https://github.com/andreaskuttruff-git/ErgoBridgeESP32) (Bluetooth bridge for the Daum cockpit) for its simulation mode on routes in MyWhoosh & co. Window or command line (`--rider 130 --bike 12 --gear 1 [--silent]`), values kept in `%APPDATA%\ErgoBridgeSetup\config.json` |
 | `Tests/` | Unit tests (xUnit): contract tests for every device, `ErgoController`, cockpit protocol and connection against a simulated cockpit, training modes, `settings.json`, recordings, FIT/CSV export, programs, routes, texts in both languages and pseudo-localization |
 
 ## Connecting other devices

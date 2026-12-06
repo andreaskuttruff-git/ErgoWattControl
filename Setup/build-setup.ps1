@@ -1,4 +1,4 @@
-# Builds Setup\out\ErgoWattControl-Setup.exe: publishes the app, fetches the current .NET 10 Desktop Runtime
+# Builds Setup\out\ErgoWattControl-Setup.exe: publishes the app and ErgoBridgeSetup, fetches the current .NET 10 Desktop Runtime
 # installer from Microsoft (checked against its published SHA-512) and builds the WiX bundle.
 #
 #   powershell -ExecutionPolicy Bypass -File Setup\build-setup.ps1 [-Version 1.0.0]
@@ -12,6 +12,9 @@ $app = Join-Path $setup "out\app"
 if (Test-Path $app) { Remove-Item $app -Recurse -Force }
 dotnet publish (Join-Path $root "ErgoWattControl.csproj") -c Release -r win-x64 --self-contained false -o $app -p:Version=$Version
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish fehlgeschlagen" }
+# ErgoBridgeSetup (settings tool for the ErgoBridge) into the same folder: same runtime, shared libraries are identical
+dotnet publish (Join-Path $root "ErgoBridgeSetup\ErgoBridgeSetup.csproj") -c Release -r win-x64 --self-contained false -o $app -p:Version=$Version
+if ($LASTEXITCODE -ne 0) { throw "dotnet publish ErgoBridgeSetup fehlgeschlagen" }
 
 # 2. .NET 10 Desktop Runtime installer (latest 10.0 release)
 $redist = Join-Path $setup "redist"

@@ -85,6 +85,7 @@ Steuerung für das Daum **ergo_bike 8008 TRS** über die serielle Schnittstelle 
 | `Replay/` | Aufzeichnung nachfahren oder Trainingsprogramm starten: Einlesen, Ablauf, Leistungsprofil, Übersicht, Programmauswahl |
 | `Localization/` | Mehrsprachigkeit: `Strings.resx` (Englisch, auch für Sprachen ohne Übersetzung) und `Strings.de.resx` (Deutsch), Zugriff über `L.T`/`L.F`; `Language` setzt die Sprache aus der Einstellung beim Start; `LocalizedText` für Texte je Sprache in Programmdateien |
 | `Settings/` | `settings.json` (`AppSettings`) mit den Fahrwerten als eigener Gruppe (`RideValues`: Gewichte, Übersetzung, Steigungsfaktor, Widerstände, Wattgrenze – auch pro Fahrt im Startdialog änderbar), Einstellungsdialog |
+| `ErgoBridgeSetup/` | Eigenes kleines Programm, vom selben Setup installiert: schreibt Fahrergewicht, Radgewicht und Startgang auf eine [ErgoBridge](https://github.com/andreaskuttruff-git/ErgoBridgeESP32) (Bluetooth-Brücke für das Daum-Cockpit) für deren Simulationsmodus auf Strecken in MyWhoosh & Co. Fenster oder Kommandozeile (`--rider 130 --bike 12 --gear 1 [--silent]`), Werte in `%APPDATA%\ErgoBridgeSetup\config.json` |
 | `Tests/` | Unittests (xUnit): Vertragstests für jedes Gerät, `ErgoController`, Cockpit-Protokoll und Verbindung gegen ein simuliertes Cockpit, Trainingsmodi, `settings.json`, Aufzeichnungen, FIT/CSV-Export, Programme, Strecken, Texte in beiden Sprachen und Pseudolokalisierung |
 
 ## Weitere Geräte anbinden
