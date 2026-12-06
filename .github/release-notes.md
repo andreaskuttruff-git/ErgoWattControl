@@ -2,6 +2,9 @@ Steuerung für das Daum **ergo_bike 8008 TRS** über die serielle Schnittstelle 
 
 📖 **[Hilfe / Bedienungsanleitung](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.de.html)** · [Help (English)](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.en.html) – in der App mit F1.
 
+### Neu in v2.5.1
+- **ErgoBridgeSetup:** eigenes Icon – das App-Symbol mit einer goldenen Brücke quer über der Kurve.
+
 ### Neu in v2.5.0
 - **ErgoBridgeSetup (neu, im Startmenü):** Schreibt Fahrergewicht, Radgewicht und Startgang auf die ErgoBridge (ab Firmware 0.3.1), die sie für ihren Simulationsmodus braucht. Werte von der Kommandozeile (`--rider 130 --bike 12 --gear 1`) stehen im Fenster und werden beim Beenden gespeichert; mit `--silent` läuft es ohne Fenster und meldet das Ergebnis über den Exit-Code.
 - **Einstellungen:** Neue Checkbox **„Gewichte und Startgang automatisch an die ErgoBridge übertragen“** (Standard an) – beim Verbinden, beim Speichern geänderter Werte und gleich beim Anhaken. Ohne Haken überträgt **„Jetzt übertragen“**. Nur beim Gerät Bluetooth-Smart-Trainer aktiv.
