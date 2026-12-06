@@ -2,6 +2,9 @@ Steuerung für das Daum **ergo_bike 8008 TRS** über die serielle Schnittstelle 
 
 📖 **[Hilfe / Bedienungsanleitung](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.de.html)** · [Help (English)](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.en.html) – in der App mit F1.
 
+### Neu in v2.5.2
+- **Setup:** legt jetzt auch für **ErgoBridgeSetup** eine Verknüpfung auf dem Desktop an (mit derselben Checkbox wie für die App).
+
 ### Neu in v2.5.1
 - **ErgoBridgeSetup:** eigenes Icon – das App-Symbol mit einer goldenen Brücke quer über der Kurve.
 

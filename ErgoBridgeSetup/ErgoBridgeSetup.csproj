@@ -12,7 +12,7 @@
     <ApplicationIcon>ErgoBridgeSetup.ico</ApplicationIcon>
     <!-- "Setup" in an exe name makes Windows ask for admin rights unless the manifest says otherwise -->
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>2.5.1</Version>
+    <Version>2.5.2</Version>
   </PropertyGroup>
 
   <ItemGroup>
