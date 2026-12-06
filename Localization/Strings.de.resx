@@ -59,7 +59,7 @@ Nicht gelöscht: {0}</value></data>
   <data name="Demo_Status" xml:space="preserve"><value>Demo-Modus (kein Cockpit)</value></data>
   <data name="Device_DaumRs232" xml:space="preserve"><value>Daum ergo_bike (RS232)</value></data>
   <data name="Device_Demo" xml:space="preserve"><value>Demo (simulierter Fahrer)</value></data>
-  <data name="Device_Ftms" xml:space="preserve"><value>(noch nicht getestet) Bluetooth-Smart-Trainer (FTMS, z. B. ErgoBridge)</value></data>
+  <data name="Device_Ftms" xml:space="preserve"><value>Bluetooth-Smart-Trainer (FTMS, getestet mit ErgoBridge)</value></data>
   <data name="Device_NoDevice" xml:space="preserve"><value>Kein Gerät</value></data>
   <data name="End_Ask" xml:space="preserve"><value>Training beenden</value></data>
   <data name="End_CloseApp" xml:space="preserve"><value>ErgoWattControl beenden</value></data>

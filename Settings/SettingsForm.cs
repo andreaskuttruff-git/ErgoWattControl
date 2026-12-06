@@ -322,8 +322,8 @@ public sealed class SettingsForm : Form
         Controls.Add(grid);
         // The first rows end flush with the upload address fields below (the widest part of the dialog): language and
         // device list grow to there, the folder field and the monitor list grow so their buttons end there. The long
-        // language and device names ("Automatisch – wie Windows (Deutsch)", "(not tested yet) Bluetooth smart
-        // trainer …") then fit, and the drop-downs are as wide as their longest entry.
+        // language and device names ("Automatisch – wie Windows (Deutsch)", "Bluetooth smart trainer (FTMS,
+        // tested with ErgoBridge)") then fit, and the drop-downs are as wide as their longest entry.
         Load += (_, _) =>
         {
             grid.PerformLayout();
