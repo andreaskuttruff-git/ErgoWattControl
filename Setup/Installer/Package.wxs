@@ -9,7 +9,7 @@
     <Property Id="ARPPRODUCTICON" Value="AppIcon" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/andreaskuttruff-git/ErgoWattControl" />
     <Property Id="ARPHELPLINK" Value="https://andreaskuttruff-git.github.io/ErgoWattControl/Help.en.html" />
-    <!-- Desktop shortcut: on by default; the setup's checkbox passes DESKTOPSHORTCUT=0 to leave it out. -->
+    <!-- Desktop shortcuts (app and ErgoBridgeSetup): on by default; the setup's checkbox passes DESKTOPSHORTCUT=0 to leave it out. -->
     <Property Id="DESKTOPSHORTCUT" Value="1" />
 
     <!-- %LocalAppData%\Programs\ErgoWattControl, installed per user without admin rights for the app itself. Settings
@@ -46,6 +46,8 @@
       <Component Id="DesktopShortcut" Condition="DESKTOPSHORTCUT = 1">
         <Shortcut Id="DesktopShortcut" Name="ErgoWattControl" Description="Control for the Daum ergo_bike 8008 TRS"
                   Target="[INSTALLFOLDER]ErgoWattControl.exe" WorkingDirectory="INSTALLFOLDER" />
+        <Shortcut Id="ErgoBridgeSetupDesktopShortcut" Name="ErgoBridgeSetup" Description="Rider weight and start gear for the ErgoBridge"
+                  Target="[INSTALLFOLDER]ErgoBridgeSetup.exe" WorkingDirectory="INSTALLFOLDER" />
         <RegistryValue Root="HKCU" Key="Software\ErgoWattControl" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
     </StandardDirectory>

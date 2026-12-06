@@ -9,7 +9,7 @@
   <String Id="InstallMessage" Value="Das Setup installiert [WixBundleName]. Klicke auf Installieren oder Abbrechen." />
   <String Id="InstallMessageOptions" Value="Das Setup installiert [WixBundleName]. Klicke auf Installieren, Optionen oder Abbrechen." />
   <String Id="InstallText" Value="Steuerung für das Daum ergo_bike 8008 TRS: freies Training, Strecken (GPX) fahren, Aufzeichnungen nachfahren, Trainingsprogramme, Aufzeichnung und Export für Strava &amp; Co.&#xA;&#xA;Die App wird für dich installiert (%LocalAppData%\Programs\ErgoWattControl). Fehlt die .NET 10 Desktop Runtime, wird sie mitinstalliert.&#xA;&#xA;Windows fragt nach Administratorrechten." />
-  <String Id="DesktopShortcutCheckbox" Value="&amp;Verknüpfung auf dem Desktop anlegen" />
+  <String Id="DesktopShortcutCheckbox" Value="&amp;Verknüpfungen auf dem Desktop anlegen" />
   <String Id="InstallVersion" Value="Version [WixBundleVersion]" />
   <String Id="ConfirmCancelMessage" Value="Setup wirklich abbrechen?" />
   <String Id="ExecuteUpgradeRelatedBundleMessage" Value="Vorherige Version" />

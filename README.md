@@ -119,7 +119,7 @@ They need no ergometer: `SimulatedCockpit` plays the Daum cockpit – with missi
 
 Setup (WiX 5, fetched via NuGet when building): `Setup\build-setup.ps1 [-Version 1.0.0]` publishes the app, downloads the current .NET 10 Desktop Runtime from Microsoft (the checksum is verified) and builds `Setup\out\ErgoWattControl-Setup.exe`:
 
-- `Setup\Installer`: MSI, per user to `%LocalAppData%\Programs\ErgoWattControl`, shortcut in the Start menu and (optional, `DESKTOPSHORTCUT`) on the desktop
+- `Setup\Installer`: MSI, per user to `%LocalAppData%\Programs\ErgoWattControl`, shortcuts (app and ErgoBridgeSetup) in the Start menu and (optional, `DESKTOPSHORTCUT`) on the desktop
 - `Setup\Bundle`: Setup.exe (Burn), installs the runtime only if it is missing, then the MSI. Own user interface (`Theme.xml`, texts in `Theme.en.wxl` and `Theme.de.wxl` – German on a German Windows, English otherwise): picture of the app, tick box “Desktop shortcut”, at the end “Start” with the choice of demo mode (starts `ErgoWattControl.exe -demo:1` or `-demo:0`). Silent: `ErgoWattControl-Setup.exe /passive DesktopShortcut=0`
 
 A version tag (`v1.2.3`) builds both on GitHub and creates a release with setup and ZIP (`.github/workflows/release.yml`).
