@@ -59,6 +59,11 @@ public sealed class RideForm : Form
     /// <summary>Switches between ride monitor and main monitor; named after where it moves the window.</summary>
     private readonly Button _btnScreen = CreateButton(L.T("Ride_ToRideView"), 16);
     private readonly ToolTip _toolTip = new() { InitialDelay = 300, AutoPopDelay = 15000 };
+    /// <summary>While recording: looks again every two minutes whether Windows or Visual Studio started updates.</summary>
+    private readonly System.Windows.Forms.Timer _updateCheck = new() { Interval = 120_000 };
+    /// <summary>Update warnings already shown in this run – each kind once, not on every recording.</summary>
+    private readonly HashSet<WindowsUpdates.State> _updatesWarned = [];
+    private bool _updateCheckRunning;
     private readonly Label _status = new() { Dock = DockStyle.Fill, Font = new Font("Segoe UI", 18), TextAlign = ContentAlignment.MiddleRight, AutoEllipsis = true };
 
     /// <param name="demo">Use the demo ergometer (a simulated rider) whatever device the settings name.</param>
@@ -119,8 +124,10 @@ public sealed class RideForm : Form
                     RenameRecordingForm.Apply(this, recorder.FilePath, result, dialog.NewName);
             }
             StopRecording();
+            _updateCheck.Dispose();
             _controller.Dispose();
         };
+        _updateCheck.Tick += (_, _) => WarnAboutUpdates();
 
         ShowTarget(_controller.TargetWatt);
         ShowStatus(L.T("Ride_Connecting"), false);
@@ -486,12 +493,41 @@ public sealed class RideForm : Form
         if (_training.RecordingInFallbackFolder && _training.Recorder is { } recorder)
             DarkMessageBox.Show(this, L.F("Rec_InFallbackFolder", _settings.RecordingDirectory, Path.GetDirectoryName(recorder.FilePath)),
                 L.T("Caption_Recording"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        WarnAboutUpdates();
+        _updateCheck.Start();
+    }
+
+    /// <summary>
+    /// Says so when Windows or Visual Studio installs updates or Windows waits for a restart: that can slow the PC
+    /// down or restart it during the ride. The recording is saved every few seconds, so nothing ridden is lost.
+    /// Each kind once per run; not in demo mode. Checked off the UI thread, the ride goes on meanwhile.
+    /// </summary>
+    private async void WarnAboutUpdates()
+    {
+        if (IsDemo || _updateCheckRunning)
+            return;
+        // Also while the notice is open: the next tick neither checks nor stacks a second notice on top.
+        _updateCheckRunning = true;
+        try
+        {
+            var state = await Task.Run(WindowsUpdates.Check);
+            if (state == WindowsUpdates.State.None || IsDisposed || _training.Recorder is null || !_updatesWarned.Add(state))
+                return;
+            AppPaths.Note($"Updates during a training: {state}");
+            var text = state == WindowsUpdates.State.Installing ? L.T("Updates_Installing") : L.T("Updates_RestartPending");
+            DarkMessageBox.Show(this, text + "\n\n" + L.T("Updates_NothingLost"), L.T("Caption_Updates"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        finally
+        {
+            _updateCheckRunning = false;
+        }
     }
 
     private JsonRecorder? StopRecording()
     {
         if (_training.StopRecording() is not { } recorder)
             return null;
+        _updateCheck.Stop();
         UpdateRecordButton();
         _time.ForeColor = _timeCaption.ForeColor = Color.White;
         ShowTotals(0, 0, 0, Caption);

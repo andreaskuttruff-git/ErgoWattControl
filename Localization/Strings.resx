@@ -29,6 +29,7 @@
   <data name="Caption_Recording" xml:space="preserve"><value>Recording</value></data>
   <data name="Caption_Replay" xml:space="preserve"><value>Replay a recording</value></data>
   <data name="Caption_Route" xml:space="preserve"><value>Ride a route</value></data>
+  <data name="Caption_Updates" xml:space="preserve"><value>Updates</value></data>
   <data name="Daum_Connected" xml:space="preserve"><value>Connected on {0}</value></data>
   <data name="Daum_Connecting" xml:space="preserve"><value>Connecting to {0} …</value></data>
   <data name="Daum_InfoNotQueryable" xml:space="preserve"><value>Cockpit type cannot be queried: max. {0} W</value></data>
@@ -403,6 +404,9 @@ and programs in Documents\ErgoWattControl. If a settings.json lies next to the e
 everything stays in the program folder (portable).</value></data>
   <data name="Start_HelpTitle" xml:space="preserve"><value>ErgoWattControl – parameters</value></data>
   <data name="Start_UnknownParameter" xml:space="preserve"><value>Unknown parameter: {0}</value></data>
+  <data name="Updates_Installing" xml:space="preserve"><value>Windows or Visual Studio is installing updates right now. That can slow the PC down during the training, make it hang for a moment or ask for a restart.</value></data>
+  <data name="Updates_NothingLost" xml:space="preserve"><value>No data is lost: the recording is saved continuously, so the ride is kept even after an interruption or a restart. After restarting the app it can be exported as usual.</value></data>
+  <data name="Updates_RestartPending" xml:space="preserve"><value>Windows has installed updates and is waiting for a restart. Windows may also restart the PC by itself – best restart before the training, or postpone the restart under Settings → Windows Update.</value></data>
   <data name="Upload_DefaultTip" xml:space="preserve"><value>Reset both addresses to the defaults of {0}.</value></data>
   <data name="Upload_EnableTip" xml:space="preserve"><value>Use uploads to {0}: the export dialog then offers “Then upload to {0}”.</value></data>
   <data name="Upload_FieldNotFound" xml:space="preserve"><value>File field not found – please drag the file onto the page from the strip above or choose it there.</value></data>

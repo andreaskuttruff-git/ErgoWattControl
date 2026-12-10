@@ -29,6 +29,7 @@
   <data name="Caption_Recording" xml:space="preserve"><value>Aufzeichnung</value></data>
   <data name="Caption_Replay" xml:space="preserve"><value>Aufzeichnung nachfahren</value></data>
   <data name="Caption_Route" xml:space="preserve"><value>Strecke fahren</value></data>
+  <data name="Caption_Updates" xml:space="preserve"><value>Updates</value></data>
   <data name="Daum_Connected" xml:space="preserve"><value>Verbunden auf {0}</value></data>
   <data name="Daum_Connecting" xml:space="preserve"><value>Verbinde mit {0} …</value></data>
   <data name="Daum_InfoNotQueryable" xml:space="preserve"><value>Cockpit-Typ nicht abfragbar: max. {0} W</value></data>
@@ -403,6 +404,9 @@ und Programme in Dokumente\ErgoWattControl. Liegt eine settings.json neben der e
 bleibt alles im Programmordner (portabel).</value></data>
   <data name="Start_HelpTitle" xml:space="preserve"><value>ErgoWattControl – Parameter</value></data>
   <data name="Start_UnknownParameter" xml:space="preserve"><value>Unbekannter Parameter: {0}</value></data>
+  <data name="Updates_Installing" xml:space="preserve"><value>Windows oder Visual Studio installiert gerade Updates. Das kann den PC während des Trainings ausbremsen, kurz hängen lassen oder einen Neustart verlangen.</value></data>
+  <data name="Updates_NothingLost" xml:space="preserve"><value>Es gehen keine Daten verloren: Die Aufzeichnung wird laufend gespeichert, auch bei einer Unterbrechung oder einem Neustart bleibt die Fahrt erhalten. Nach einem Neustart der App lässt sie sich wie gewohnt exportieren.</value></data>
+  <data name="Updates_RestartPending" xml:space="preserve"><value>Windows hat Updates installiert und wartet auf einen Neustart. Windows kann den PC dafür auch von selbst neu starten – am besten vor dem Training neu starten oder den Neustart unter Einstellungen → Windows Update verschieben.</value></data>
   <data name="Upload_DefaultTip" xml:space="preserve"><value>Beide Adressen auf den Standard von {0} zurücksetzen.</value></data>
   <data name="Upload_EnableTip" xml:space="preserve"><value>Upload zu {0} verwenden: Der Exportdialog bietet dann „Danach hochladen bei {0}“ an.</value></data>
   <data name="Upload_FieldNotFound" xml:space="preserve"><value>Dateifeld nicht gefunden – bitte die Datei oben auf die Seite ziehen oder dort die Datei auswählen.</value></data>
