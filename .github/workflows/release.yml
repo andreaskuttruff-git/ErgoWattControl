@@ -1,6 +1,6 @@
 # Runs the unit tests, then builds the app whenever a version tag (v1.0.0, …) is pushed and publishes a GitHub release with
-# - ErgoWattControl-Setup-<tag>.exe: WiX setup, installs the .NET 10 Desktop Runtime if missing, then the app
-# - ErgoWattControl-<tag>-win-x64.zip: the app to unpack anywhere (needs the .NET 10 Desktop Runtime)
+# - ErgoWattControl-Setup-<tag>.exe: WiX setup, installs the app for the user (self-contained, with its own .NET runtime)
+# - ErgoWattControl-<tag>-win-x64.zip: the app to unpack anywhere (self-contained as well)
 name: Release
 
 on:
@@ -24,7 +24,7 @@ jobs:
       - name: Unit tests
         run: dotnet test Tests/ErgoWattControl.Tests.csproj -c Release --logger GitHubActions
 
-      - name: Setup (app, .NET runtime, WiX bundle)
+      - name: Setup (app self-contained, WiX bundle)
         shell: pwsh
         run: ./Setup/build-setup.ps1 -Version ("${{ github.ref_name }}".TrimStart('v'))
 

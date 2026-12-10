@@ -8,7 +8,7 @@ Control for the Daum **ergo_bike 8008 TRS** via the serial port (RS232, 9600 8N1
 
 📖 **[Help / user guide](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.en.html)** · [Hilfe (Deutsch)](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.de.html) – with screenshots; in the app with F1.
 
-⬇️ **[Download the latest version](https://github.com/andreaskuttruff-git/ErgoWattControl/releases/latest)** – **Setup** (installs the .NET 10 Desktop Runtime if needed, then the app for the signed-in user) or **ZIP** to unpack (needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)).
+⬇️ **[Download the latest version](https://github.com/andreaskuttruff-git/ErgoWattControl/releases/latest)** – **Setup** (installs the app for the signed-in user, no administrator rights) or **ZIP** to unpack. Both bring their own .NET runtime – nothing else to install.
 
 ## The modes
 
@@ -117,10 +117,10 @@ dotnet test Tests\ErgoWattControl.Tests.csproj
 
 They need no ergometer: `SimulatedCockpit` plays the Daum cockpit – with missing or out-of-step replies and resets. Settings and files go to a temporary folder of their own, never to the real ones.
 
-Setup (WiX 5, fetched via NuGet when building): `Setup\build-setup.ps1 [-Version 1.0.0]` publishes the app, downloads the current .NET 10 Desktop Runtime from Microsoft (the checksum is verified) and builds `Setup\out\ErgoWattControl-Setup.exe`:
+Setup (WiX 5, fetched via NuGet when building): `Setup\build-setup.ps1 [-Version 1.0.0]` publishes the app and ErgoBridgeSetup self-contained (with their own .NET runtime in the app folder, so Windows/Microsoft Update can't replace it under a running app) and builds `Setup\out\ErgoWattControl-Setup.exe`:
 
 - `Setup\Installer`: MSI, per user to `%LocalAppData%\Programs\ErgoWattControl`, shortcuts (app and ErgoBridgeSetup) in the Start menu and (optional, `DESKTOPSHORTCUT`) on the desktop
-- `Setup\Bundle`: Setup.exe (Burn), installs the runtime only if it is missing, then the MSI. Own user interface (`Theme.xml`, texts in `Theme.en.wxl` and `Theme.de.wxl` – German on a German Windows, English otherwise): picture of the app, tick box “Desktop shortcut”, at the end “Start” with the choice of demo mode (starts `ErgoWattControl.exe -demo:1` or `-demo:0`). Silent: `ErgoWattControl-Setup.exe /passive DesktopShortcut=0`
+- `Setup\Bundle`: Setup.exe (Burn) around the MSI, per user without administrator rights. Own user interface (`Theme.xml`, texts in `Theme.en.wxl` and `Theme.de.wxl` – German on a German Windows, English otherwise): picture of the app, tick box “Desktop shortcut”, at the end “Start” with the choice of demo mode (starts `ErgoWattControl.exe -demo:1` or `-demo:0`). Silent: `ErgoWattControl-Setup.exe /passive DesktopShortcut=0`
 
 A version tag (`v1.2.3`) builds both on GitHub and creates a release with setup and ZIP (`.github/workflows/release.yml`).
 

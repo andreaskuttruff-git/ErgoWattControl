@@ -26,7 +26,7 @@ Machine-specific things (KellerPC, paths, sign-ins) are kept in Claude's memory,
   `Tr.T(english, german)`, not in the resx files. `BridgeSettings.cs` mirrors the firmware's `RiderSettings`
   (ErgoBridge repo, `lib/ride`): change both.
 - Publish: `dotnet publish ErgoWattControl.csproj -c Release -o publish`. Setup: `Setup\build-setup.ps1 -Version x.y.z`
-  (WiX 5, downloads the .NET runtime) → `Setup\out\`.
+  (WiX 5; app and ErgoBridgeSetup self-contained, no runtime installer, no admin rights) → `Setup\out\`.
 
 ## Checking UI changes
 
@@ -47,6 +47,11 @@ Machine-specific things (KellerPC, paths, sign-ins) are kept in Claude's memory,
   helpers wrap fields automatically. Use `FieldFrame.Outer(field)` to size/move/hide a wrapped field. Drop-downs stay
   square. Don't hook into Windows' own painting of controls (tried, it fights redraws Windows does without
   messages).
+- Setup and ZIP are self-contained (own .NET runtime in the app folder): a machine-wide runtime gets replaced by
+  Windows/Microsoft Update under a running app, and assemblies loaded late (export) are then missing. .NET security
+  fixes therefore reach riders only with a new release – each release bundles the runtime of the SDK it is built with.
+- Before a recording, `WindowsUpdates.Check` looks for Windows/Visual Studio updates or a pending restart and the ride
+  view warns once per kind (never in demo mode); the notice always says that no data is lost.
 - Ride view default size: `Monitors.AutoRideViewSize` is the only calculation (window and settings label).
 - The big ride-view numbers shrink to fit (`FitBigValue`), never above their design size.
 - Help images: PNG/JPG in `HelpPics\`, embedded via the csproj (`*.png` plus the listed `.jpg` files – add new

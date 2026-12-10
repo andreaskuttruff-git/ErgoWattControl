@@ -6,7 +6,7 @@ Steuerung für das Daum **ergo_bike 8008 TRS** über die serielle Schnittstelle 
 
 📖 **[Hilfe / Bedienungsanleitung](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.de.html)** · [Help (English)](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.en.html) – mit Screenshots; in der App mit F1.
 
-⬇️ **[Download der aktuellen Version](https://github.com/andreaskuttruff-git/ErgoWattControl/releases/latest)** – **Setup** (installiert bei Bedarf die .NET 10 Desktop Runtime mit, dann die App für den angemeldeten Benutzer) oder **ZIP** zum Entpacken (braucht die [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)).
+⬇️ **[Download der aktuellen Version](https://github.com/andreaskuttruff-git/ErgoWattControl/releases/latest)** – **Setup** (installiert die App für den angemeldeten Benutzer, ohne Administratorrechte) oder **ZIP** zum Entpacken. Beide bringen ihre eigene .NET-Laufzeit mit – sonst ist nichts zu installieren.
 
 ## Die Modi
 
@@ -115,10 +115,10 @@ dotnet test Tests\ErgoWattControl.Tests.csproj
 
 Sie brauchen kein Ergometer: `SimulatedCockpit` spielt das Daum-Cockpit nach – mit ausbleibenden oder verrutschten Antworten und Resets. Einstellungen und Dateien landen in einem eigenen Temp-Ordner, nie in den echten.
 
-Setup (WiX 5, wird beim Bauen per NuGet geholt): `Setup\build-setup.ps1 [-Version 1.0.0]` veröffentlicht die App, lädt die aktuelle .NET 10 Desktop Runtime von Microsoft (Prüfsumme wird kontrolliert) und baut `Setup\out\ErgoWattControl-Setup.exe`:
+Setup (WiX 5, wird beim Bauen per NuGet geholt): `Setup\build-setup.ps1 [-Version 1.0.0]` veröffentlicht die App und ErgoBridgeSetup self-contained (mit eigener .NET-Laufzeit im Programmordner, die Windows/Microsoft Update einer laufenden App nicht unter den Füßen austauschen kann) und baut `Setup\out\ErgoWattControl-Setup.exe`:
 
 - `Setup\Installer`: MSI, pro Benutzer nach `%LocalAppData%\Programs\ErgoWattControl`, Verknüpfungen (App und ErgoBridgeSetup) im Startmenü und (abwählbar, `DESKTOPSHORTCUT`) auf dem Desktop
-- `Setup\Bundle`: Setup.exe (Burn), installiert die Runtime nur, wenn sie fehlt, dann das MSI. Eigene Oberfläche (`Theme.xml`, Texte in `Theme.en.wxl` und `Theme.de.wxl` – auf deutschem Windows Deutsch, sonst Englisch): Bild der App, Häkchen „Verknüpfung auf dem Desktop“, am Ende „Starten“ mit Wahl Demo-Modus (startet `ErgoWattControl.exe -demo:1` bzw. `-demo:0`). Still: `ErgoWattControl-Setup.exe /passive DesktopShortcut=0`
+- `Setup\Bundle`: Setup.exe (Burn) um das MSI, pro Benutzer ohne Administratorrechte. Eigene Oberfläche (`Theme.xml`, Texte in `Theme.en.wxl` und `Theme.de.wxl` – auf deutschem Windows Deutsch, sonst Englisch): Bild der App, Häkchen „Verknüpfung auf dem Desktop“, am Ende „Starten“ mit Wahl Demo-Modus (startet `ErgoWattControl.exe -demo:1` bzw. `-demo:0`). Still: `ErgoWattControl-Setup.exe /passive DesktopShortcut=0`
 
 Ein Versions-Tag (`v1.2.3`) baut beides auf GitHub und legt ein Release mit Setup und ZIP an (`.github/workflows/release.yml`).
 

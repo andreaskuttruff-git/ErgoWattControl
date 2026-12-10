@@ -1,6 +1,5 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
-     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal"
-     xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx">
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
   <Bundle Name="ErgoWattControl" Manufacturer="Andreas Kuttruff" Version="$(var.Version)" IconSourceFile="..\..\ErgoWattControl.ico"
           UpgradeCode="97c66cd3-140f-4415-b845-6dabe92981f2"
           AboutUrl="https://github.com/andreaskuttruff-git/ErgoWattControl"
@@ -24,14 +23,9 @@
     <Variable Name="LaunchTarget" Value="[LocalAppDataFolder]Programs\ErgoWattControl\ErgoWattControl.exe" />
     <Variable Name="LaunchArguments" Value="-demo:[LaunchDemo]" />
 
-    <!-- Highest installed .NET 10 Desktop Runtime (x64); empty if there is none. -->
-    <netfx:DotNetCoreSearch RuntimeType="desktop" Platform="x64" MajorVersion="10" Variable="DotNetDesktop10" />
-
+    <!-- Only the app MSI, per user: the app brings its own .NET runtime (self-contained), so nothing is installed for
+         the whole machine and Windows doesn't ask for administrator rights. -->
     <Chain>
-      <ExePackage Id="DotNetDesktopRuntime10" DisplayName=".NET 10 Desktop Runtime (x64)"
-                  SourceFile="$(var.DotNetRuntime)" Name="redist\windowsdesktop-runtime-win-x64.exe"
-                  DetectCondition="DotNetDesktop10" PerMachine="yes" Permanent="yes" Vital="yes" Cache="remove"
-                  InstallArguments="/install /quiet /norestart" />
       <MsiPackage SourceFile="$(var.ErgoWattControl.Installer.TargetPath)">
         <MsiProperty Name="DESKTOPSHORTCUT" Value="[DesktopShortcut]" />
       </MsiPackage>

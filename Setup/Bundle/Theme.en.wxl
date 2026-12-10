@@ -8,7 +8,7 @@
   <String Id="InstallHeader" Value="Welcome" />
   <String Id="InstallMessage" Value="Setup installs [WixBundleName]. Click Install or Cancel." />
   <String Id="InstallMessageOptions" Value="Setup installs [WixBundleName]. Click Install, Options or Cancel." />
-  <String Id="InstallText" Value="Control for the Daum ergo_bike 8008 TRS: free training, riding routes (GPX), replaying recordings, training programs, recording and export for Strava &amp; co.&#xA;&#xA;The app is installed for you (%LocalAppData%\Programs\ErgoWattControl). If the .NET 10 Desktop Runtime is missing, it is installed as well.&#xA;&#xA;Windows asks for administrator rights." />
+  <String Id="InstallText" Value="Control for the Daum ergo_bike 8008 TRS: free training, riding routes (GPX), replaying recordings, training programs, recording and export for Strava &amp; co.&#xA;&#xA;The app is installed for you (%LocalAppData%\Programs\ErgoWattControl), with its own .NET runtime – nothing else needs to be installed, and no administrator rights." />
   <String Id="DesktopShortcutCheckbox" Value="Create &amp;desktop shortcuts" />
   <String Id="InstallVersion" Value="Version [WixBundleVersion]" />
   <String Id="ConfirmCancelMessage" Value="Are you sure you want to cancel?" />
