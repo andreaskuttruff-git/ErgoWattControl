@@ -2,6 +2,9 @@ Steuerung für das Daum **ergo_bike 8008 TRS** über die serielle Schnittstelle 
 
 📖 **[Hilfe / Bedienungsanleitung](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.de.html)** · [Help (English)](https://andreaskuttruff-git.github.io/ErgoWattControl/Help.en.html) – in der App mit F1.
 
+### Neu in v2.6.1
+- **Hilfe:** Auf Strecken in MyWhoosh wird mit den zwei Schalttastern an der ErgoBridge geschaltet (ab Firmware 0.4.0: rot = schwerer, blau = leichter); in ErgoWattControl selbst wie gewohnt in der App.
+
 ### Neu in v2.6.0
 - **Eigene .NET-Laufzeit:** Setup und ZIP bringen die .NET-Laufzeit jetzt im Programmordner mit. Windows Update kann sie einer laufenden App nicht mehr austauschen – bisher konnte dann mitten im Training z. B. der Export scheitern. Das Setup braucht dafür keine Administratorrechte mehr (beim ersten Update von einer älteren Version fragt Windows eventuell noch einmal, um den alten Setup-Eintrag zu entfernen).
 - **Hinweis auf Updates:** Installiert Windows oder Visual Studio gerade Updates oder wartet Windows auf einen Neustart, sagt die App das beim Start der Aufnahme (und schaut während der Aufnahme alle zwei Minuten nach) – mit dem Hinweis, dass keine Daten verloren gehen: Die Aufzeichnung wird laufend gespeichert.
